@@ -16,7 +16,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final _usernameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  String _role = 'pengunjung';
   bool _obscurePassword = true;
   bool _isSubmitting = false;
 
@@ -52,7 +51,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
         username: _usernameController.text,
         email: _emailController.text,
         password: _passwordController.text,
-        role: _role,
       );
       if (!mounted) return;
       if (!success) {
@@ -124,25 +122,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     },
                   ),
                   const SizedBox(height: 12),
-                  DropdownButtonFormField<String>(
-                    initialValue: _role,
-                    decoration: const InputDecoration(
-                      labelText: 'Peran',
+                  const InputDecorator(
+                    decoration: InputDecoration(
+                      labelText: 'Peran Akun',
                       border: OutlineInputBorder(),
                     ),
-                    items: const [
-                      DropdownMenuItem(
-                        value: 'pengunjung',
-                        child: Text('Pengunjung'),
-                      ),
-                      DropdownMenuItem(
-                        value: 'pedagang',
-                        child: Text('Pedagang'),
-                      ),
-                    ],
-                    onChanged: (value) {
-                      if (value != null) setState(() => _role = value);
-                    },
+                    child: Text('Pengunjung'),
                   ),
                   const SizedBox(height: 12),
                   TextFormField(

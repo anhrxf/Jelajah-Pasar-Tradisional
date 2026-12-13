@@ -6,14 +6,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 class AuthProvider extends ChangeNotifier {
   static const _accountsKey = 'auth_accounts';
   static const _sessionUserIdKey = 'auth_session_user_id';
-  static const _validRoles = {'pengunjung', 'pedagang', 'admin'};
+  static const _validRoles = {'user', 'admin'};
 
   bool isSignedIn = false;
   String userId = '';
   String email = '';
   String username = '';
   String fullName = '';
-  String role = 'pengunjung';
+  String role = 'user';
   String? photoBase64;
   String? errorMessage;
 
@@ -42,7 +42,6 @@ class AuthProvider extends ChangeNotifier {
     required String username,
     required String email,
     required String password,
-    required String role,
   }) async {
     errorMessage = null;
     final normalizedFullName = fullName.trim();
@@ -51,8 +50,7 @@ class AuthProvider extends ChangeNotifier {
     if (normalizedFullName.isEmpty ||
         normalizedUsername.isEmpty ||
         normalizedEmail.isEmpty ||
-        password.isEmpty ||
-        !_validRoles.contains(role)) {
+        password.isEmpty) {
       errorMessage = 'Data akun tidak valid atau belum lengkap.';
       notifyListeners();
       return false;
@@ -78,7 +76,7 @@ class AuthProvider extends ChangeNotifier {
       'username': normalizedUsername,
       'password': password,
       'fullName': normalizedFullName,
-      'role': role,
+      'role': 'user',
     });
     await preferences.setString(_accountsKey, jsonEncode(accounts));
     notifyListeners();
@@ -131,7 +129,7 @@ class AuthProvider extends ChangeNotifier {
     email = '';
     username = '';
     fullName = '';
-    role = 'pengunjung';
+    role = 'user';
     photoBase64 = null;
     errorMessage = null;
     notifyListeners();
@@ -151,6 +149,14 @@ class AuthProvider extends ChangeNotifier {
   }
 
   void _ensureDemoAccounts(List<Map<String, dynamic>> accounts) {
+    accounts.removeWhere(
+      (account) => account['userId'] == 'demo_pedagang1',
+    );
+    for (final account in accounts) {
+      if (!_validRoles.contains(account['role'])) {
+        account['role'] = 'user';
+      }
+    }
     const demoAccounts = [
       {
         'userId': 'demo_admin',
@@ -161,12 +167,12 @@ class AuthProvider extends ChangeNotifier {
         'role': 'admin',
       },
       {
-        'userId': 'demo_pedagang1',
-        'email': 'pedagang1@pasar.id',
-        'username': 'pedagang1',
-        'password': 'Pedagang123!',
+        'userId': 'demo_user1',
+        'email': 'user1@pasar.id',
+        'username': 'pengunjung1',
+        'password': 'User123!',
         'fullName': 'Budi Santoso',
-        'role': 'pedagang',
+        'role': 'user',
       },
     ];
     for (final demoAccount in demoAccounts) {

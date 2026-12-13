@@ -28,12 +28,12 @@ class _SearchScreenState extends State<SearchScreen> {
     final query = _query.trim().toLowerCase();
     final results = provider.pasarList.where((pasar) {
       if (query.isEmpty) return false;
-      final products = provider.getProdukByPasar(pasar.id);
+      final posts = provider.getPostsByPasar(pasar.id);
       return pasar.name.toLowerCase().contains(query) ||
           pasar.city.toLowerCase().contains(query) ||
           pasar.location.toLowerCase().contains(query) ||
           pasar.specialties.any((item) => item.toLowerCase().contains(query)) ||
-          products.any((product) => product.name.toLowerCase().contains(query));
+          posts.any((post) => post.content.toLowerCase().contains(query));
     }).toList();
 
     return Scaffold(
@@ -47,7 +47,7 @@ class _SearchScreenState extends State<SearchScreen> {
               onChanged: (value) => setState(() => _query = value),
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                hintText: 'Cari pasar, kota, komoditas, produk...',
+                hintText: 'Cari pasar, kota, komoditas, info forum...',
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _query.isEmpty
                     ? null

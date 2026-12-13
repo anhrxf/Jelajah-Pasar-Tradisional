@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../models/forum_post.dart';
 import '../models/pasar.dart';
 import '../providers/auth_provider.dart';
 import '../providers/favorite_provider.dart';
@@ -22,10 +23,9 @@ class DetailScreen extends StatelessWidget {
     final auth = context.watch<AuthProvider>();
     final favorites = context.watch<FavoriteProvider>();
     final isFavorite = favorites.isFavorite(market.id);
-    final merchants = context.watch<PasarProvider>().getPedagangByPasar(
-      market.id,
-    );
     final data = context.watch<PasarProvider>();
+    final posts = data.getPostsByPasar(market.id)
+      ..sort((first, second) => second.createdAt.compareTo(first.createdAt));
 
     return Scaffold(
       body: CustomScrollView(
@@ -149,47 +149,35 @@ class DetailScreen extends StatelessWidget {
                 _Section(title: 'Sejarah Pasar', body: market.history),
                 _Section(title: 'Aktivitas Khas', body: market.activities),
                 const SizedBox(height: 8),
-                Text(
-                  'Daftar Pedagang & Produk',
-                  style: Theme.of(context).textTheme.titleLarge,
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Forum Informasi Pasar',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                    ),
+                    FilledButton.tonalIcon(
+                      onPressed: () => _writeForumPost(context, market, auth),
+                      icon: const Icon(Icons.add),
+                      label: const Text('Tulis Info'),
+                    ),
+                  ],
                 ),
-                if (merchants.isEmpty)
+                if (posts.isEmpty)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 16),
-                    child: Text('Belum ada pedagang yang terdaftar.'),
+                    child: Text('Belum ada informasi. Jadilah yang pertama berbagi.'),
                   )
                 else
-                  ...merchants.map((merchant) {
-                    final products = data.getProdukByPedagang(merchant.id);
-                    return Card(
-                      child: ExpansionTile(
-                        title: Text(merchant.stallName),
-                        subtitle: Text(
-                          '${merchant.stallLocation} • ${merchant.category}',
-                        ),
-                        children: products.isEmpty
-                            ? [
-                                const ListTile(
-                                  title: Text('Belum ada produk terdaftar.'),
-                                ),
-                              ]
-                            : products
-                                  .map(
-                                    (product) => ListTile(
-                                      title: Text(product.name),
-                                      subtitle: Text(
-                                        '${product.description}\nKisaran harga: ${product.priceRange}',
-                                      ),
-                                      isThreeLine: true,
-                                      leading: const Icon(
-                                        Icons.local_mall_outlined,
-                                      ),
-                                    ),
-                                  )
-                                  .toList(),
-                      ),
-                    );
-                  }),
+                  ...posts.map(
+                    (post) => _ForumPostCard(
+                      post: post,
+                      canDelete:
+                          post.userId == auth.userId || auth.role == 'admin',
+                      onDelete: () => _confirmDeletePost(context, post),
+                    ),
+                  ),
                 const SizedBox(height: 16),
                 Text(
                   'Galeri Foto',
@@ -267,6 +255,197 @@ class DetailScreen extends StatelessWidget {
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close),
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _writeForumPost(
+    BuildContext context,
+    Pasar market,
+    AuthProvider auth,
+  ) async {
+    if (!auth.isSignedIn) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Masuk untuk menulis informasi pasar.')),
+      );
+      Navigator.pushNamed(context, '/signin');
+      return;
+    }
+
+    final contentController = TextEditingController();
+    const categories = [
+      'Info Harga',
+      'Tips Berkunjung',
+      'Suasana & Jam Ramai',
+      'Rekomendasi Kuliner',
+    ];
+    var selectedCategory = categories.first;
+    final formKey = GlobalKey<FormState>();
+    final shouldSave = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('Tulis Info Pasar'),
+          content: SingleChildScrollView(
+            child: Form(
+              key: formKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  DropdownButtonFormField<String>(
+                    initialValue: selectedCategory,
+                    decoration: const InputDecoration(labelText: 'Kategori'),
+                    items: categories
+                        .map(
+                          (category) => DropdownMenuItem(
+                            value: category,
+                            child: Text(category),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (value) {
+                      if (value != null) {
+                        setDialogState(() => selectedCategory = value);
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: contentController,
+                    maxLines: 5,
+                    maxLength: 600,
+                    decoration: const InputDecoration(
+                      labelText: 'Informasi',
+                      hintText: 'Bagikan informasi yang bermanfaat...',
+                      alignLabelWithHint: true,
+                    ),
+                    validator: (value) => value == null || value.trim().isEmpty
+                        ? 'Informasi tidak boleh kosong.'
+                        : null,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: const Text('Batal'),
+            ),
+            FilledButton(
+              onPressed: () {
+                if (formKey.currentState!.validate()) {
+                  Navigator.pop(dialogContext, true);
+                }
+              },
+              child: const Text('Publikasikan'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (shouldSave == true && context.mounted) {
+      await context.read<PasarProvider>().addForumPost(
+        ForumPost(
+          id: 'post_${DateTime.now().microsecondsSinceEpoch}',
+          pasarId: market.id,
+          userId: auth.userId,
+          authorName: auth.fullName,
+          category: selectedCategory,
+          content: contentController.text.trim(),
+          createdAt: DateTime.now().toIso8601String(),
+        ),
+      );
+    }
+    contentController.dispose();
+  }
+
+  Future<void> _confirmDeletePost(
+    BuildContext context,
+    ForumPost post,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Hapus postingan?'),
+        content: const Text('Informasi ini akan dihapus dari forum pasar.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && context.mounted) {
+      await context.read<PasarProvider>().deleteForumPost(post.id);
+    }
+  }
+}
+
+class _ForumPostCard extends StatelessWidget {
+  const _ForumPostCard({
+    required this.post,
+    required this.canDelete,
+    required this.onDelete,
+  });
+
+  final ForumPost post;
+  final bool canDelete;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final createdAt = DateTime.tryParse(post.createdAt)?.toLocal();
+    final formattedDate = createdAt == null
+        ? post.createdAt
+        : '${createdAt.day.toString().padLeft(2, '0')}/'
+              '${createdAt.month.toString().padLeft(2, '0')}/'
+              '${createdAt.year} '
+              '${createdAt.hour.toString().padLeft(2, '0')}:'
+              '${createdAt.minute.toString().padLeft(2, '0')}';
+    return Card(
+      margin: const EdgeInsets.only(top: 10),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    post.authorName,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                ),
+                Chip(
+                  visualDensity: VisualDensity.compact,
+                  label: Text(post.category),
+                ),
+                if (canDelete)
+                  IconButton(
+                    tooltip: 'Hapus postingan',
+                    onPressed: onDelete,
+                    icon: const Icon(Icons.delete_outline),
+                  ),
+              ],
+            ),
+            Text(
+              post.content,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              formattedDate,
+              style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
         ),

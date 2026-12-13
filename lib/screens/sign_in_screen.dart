@@ -133,7 +133,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       child: Text(
                         'Akun demo:\n'
                         'Admin: admin@pasar.id / Admin123!\n'
-                        'Pedagang: pedagang1@pasar.id / Pedagang123!',
+                        'Pengunjung: user1@pasar.id / User123!',
                       ),
                     ),
                   ),

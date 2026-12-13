@@ -7,7 +7,6 @@ import 'providers/pasar_provider.dart';
 import 'screens/admin_dashboard_screen.dart';
 import 'screens/favorite_screen.dart';
 import 'screens/home_screen.dart';
-import 'screens/pedagang_dashboard_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/search_screen.dart';
 import 'screens/sign_in_screen.dart';
@@ -74,7 +73,6 @@ class JelajahPasarApp extends StatelessWidget {
           '/': (_) => const MainScreen(),
           '/signin': (_) => const SignInScreen(),
           '/signup': (_) => const SignUpScreen(),
-          '/pedagang-dashboard': (_) => const PedagangDashboardScreen(),
           '/admin-dashboard': (_) => const AdminDashboardScreen(),
         },
       ),

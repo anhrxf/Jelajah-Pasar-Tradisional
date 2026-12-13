@@ -1,6 +1,5 @@
+import '../models/forum_post.dart';
 import '../models/pasar.dart';
-import '../models/pedagang.dart';
-import '../models/produk.dart';
 
 const initialPasarList = <Pasar>[
   Pasar(
@@ -9,8 +8,10 @@ const initialPasarList = <Pasar>[
     location: 'Ilir Timur I, Palembang',
     city: 'Palembang',
     operationalHours: '05.00 - 17.00 WIB',
-    history: 'Pasar 16 Ilir berkembang sebagai pusat perdagangan bersejarah di tepian Sungai Musi dan kawasan Jembatan Ampera.',
-    activities: 'Jelajahi lorong pasar, berburu bahan pangan, dan mencicipi kuliner khas Palembang.',
+    history:
+        'Pasar 16 Ilir berkembang sebagai pusat perdagangan bersejarah di tepian Sungai Musi dan kawasan Jembatan Ampera.',
+    activities:
+        'Jelajahi lorong pasar, berburu bahan pangan, dan mencicipi kuliner khas Palembang.',
     specialties: ['Pempek', 'Kemplang', 'Songket'],
     imageUrl: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4',
     galleryUrls: [
@@ -25,7 +26,8 @@ const initialPasarList = <Pasar>[
     location: 'Ilir Timur I, Palembang',
     city: 'Palembang',
     operationalHours: '06.00 - 17.00 WIB',
-    history: 'Pasar Cinde merupakan pasar lama Palembang yang dikenal dengan aktivitas perdagangan harian dan nilai sejarahnya.',
+    history:
+        'Pasar Cinde merupakan pasar lama Palembang yang dikenal dengan aktivitas perdagangan harian dan nilai sejarahnya.',
     activities:
         'Menelusuri kios kebutuhan sehari-hari dan menemukan jajanan lokal.',
     specialties: ['Kue tradisional', 'Buah lokal', 'Bumbu dapur'],
@@ -42,8 +44,10 @@ const initialPasarList = <Pasar>[
     location: 'Sekip, Kemuning, Palembang',
     city: 'Palembang',
     operationalHours: '05.00 - 16.00 WIB',
-    history: 'Pasar lingkungan yang menjadi pusat belanja warga Sekip dan sekitarnya.',
-    activities: 'Berbelanja bahan segar pada pagi hari dan berinteraksi dengan pedagang setempat.',
+    history:
+        'Pasar lingkungan yang menjadi pusat belanja warga Sekip dan sekitarnya.',
+    activities:
+        'Berbelanja bahan segar pada pagi hari dan berinteraksi dengan pedagang setempat.',
     specialties: ['Sayur segar', 'Ikan sungai', 'Jajanan pasar'],
     imageUrl: 'https://images.unsplash.com/photo-1542838132-92c53300491e',
     galleryUrls: [
@@ -58,8 +62,10 @@ const initialPasarList = <Pasar>[
     location: 'Kawasan Malioboro, Yogyakarta',
     city: 'Yogyakarta',
     operationalHours: '08.00 - 17.00 WIB',
-    history: 'Beringharjo telah menjadi pusat perdagangan Yogyakarta sejak awal perkembangan kawasan Malioboro.',
-    activities: 'Berburu batik, mencicipi jajanan, dan menjelajahi lorong pasar bersejarah.',
+    history:
+        'Beringharjo telah menjadi pusat perdagangan Yogyakarta sejak awal perkembangan kawasan Malioboro.',
+    activities:
+        'Berburu batik, mencicipi jajanan, dan menjelajahi lorong pasar bersejarah.',
     specialties: ['Batik', 'Jadah tempe', 'Jamu'],
     imageUrl: 'https://images.unsplash.com/photo-1561715276-a2d087060f1d',
     galleryUrls: [
@@ -74,7 +80,8 @@ const initialPasarList = <Pasar>[
     location: 'Kedung Lumbu, Pasar Kliwon, Surakarta',
     city: 'Solo',
     operationalHours: '08.00 - 17.00 WIB',
-    history: 'Pasar Klewer dikenal sebagai pusat perdagangan tekstil dan batik yang tumbuh bersama sejarah Kota Solo.',
+    history:
+        'Pasar Klewer dikenal sebagai pusat perdagangan tekstil dan batik yang tumbuh bersama sejarah Kota Solo.',
     activities:
         'Melihat koleksi batik, mencari kain, dan menikmati kuliner khas Solo.',
     specialties: ['Batik Solo', 'Kain tradisional', 'Serabi'],
@@ -91,8 +98,10 @@ const initialPasarList = <Pasar>[
     location: 'Sungai Martapura, Banjar, Kalimantan Selatan',
     city: 'Banjarmasin',
     operationalHours: '06.00 - 09.00 WITA',
-    history: 'Tradisi pasar terapung Lok Baintan tumbuh dari kehidupan masyarakat sungai di kawasan Banjar.',
-    activities: 'Menyusuri sungai dengan perahu dan menyaksikan transaksi tradisional di atas jukung.',
+    history:
+        'Tradisi pasar terapung Lok Baintan tumbuh dari kehidupan masyarakat sungai di kawasan Banjar.',
+    activities:
+        'Menyusuri sungai dengan perahu dan menyaksikan transaksi tradisional di atas jukung.',
     specialties: ['Buah lokal', 'Kue tradisional Banjar', 'Hasil kebun'],
     imageUrl: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21',
     galleryUrls: [
@@ -107,8 +116,10 @@ const initialPasarList = <Pasar>[
     location: 'Kecamatan Andir, Bandung',
     city: 'Bandung',
     operationalHours: '08.00 - 17.00 WIB',
-    history: 'Pasar Baru Bandung memiliki jejak perdagangan panjang dan menjadi tujuan belanja warga maupun wisatawan.',
-    activities: 'Berburu tekstil dan pakaian, berkeliling pusat perdagangan, serta mencicipi kuliner Bandung.',
+    history:
+        'Pasar Baru Bandung memiliki jejak perdagangan panjang dan menjadi tujuan belanja warga maupun wisatawan.',
+    activities:
+        'Berburu tekstil dan pakaian, berkeliling pusat perdagangan, serta mencicipi kuliner Bandung.',
     specialties: ['Tekstil', 'Pakaian', 'Kudapan Sunda'],
     imageUrl: 'https://images.unsplash.com/photo-1481437156560-320f2526a4c7',
     galleryUrls: [
@@ -123,8 +134,10 @@ const initialPasarList = <Pasar>[
     location: 'Gianyar, Bali',
     city: 'Bali',
     operationalHours: '06.00 - 18.00 WITA',
-    history: 'Pasar Seni Sukawati menjadi tempat perdagangan karya seni dan kerajinan yang berkembang dari tradisi Bali.',
-    activities: 'Melihat karya perajin, mencari cendera mata, dan mengenal seni lokal Bali.',
+    history:
+        'Pasar Seni Sukawati menjadi tempat perdagangan karya seni dan kerajinan yang berkembang dari tradisi Bali.',
+    activities:
+        'Melihat karya perajin, mencari cendera mata, dan mengenal seni lokal Bali.',
     specialties: ['Lukisan', 'Kain Bali', 'Kerajinan tangan'],
     imageUrl: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4',
     galleryUrls: [
@@ -135,221 +148,125 @@ const initialPasarList = <Pasar>[
   ),
 ];
 
-const initialPedagangList = <Pedagang>[
-  Pedagang(
-    id: 'pedagang_1',
+const initialForumPostList = <ForumPost>[
+  ForumPost(
+    id: 'post_1',
     pasarId: 'pasar_1',
-    name: 'Budi Santoso',
-    stallName: 'Kios Pempek & Kerupuk Pak Budi',
-    stallLocation: 'Los B No. 12',
-    category: 'Kuliner Khas',
-    ownerEmail: 'pedagang1@pasar.id',
+    userId: 'demo_user1',
+    authorName: 'Budi Santoso',
+    category: 'Info Harga',
+    content:
+        'Harga pempek lenjer ukuran kecil di sekitar pasar biasanya mulai Rp3.000 per buah. Harga bisa berubah mengikuti ukuran dan bahan.',
+    createdAt: '2026-11-18T08:30:00.000',
   ),
-  Pedagang(
-    id: 'pedagang_2',
+  ForumPost(
+    id: 'post_2',
+    pasarId: 'pasar_1',
+    userId: 'demo_user1',
+    authorName: 'Budi Santoso',
+    category: 'Tips Berkunjung',
+    content:
+        'Datang pagi sebelum pukul 08.00 agar lebih nyaman menyusuri lorong dan pilihan bahan segar masih lengkap.',
+    createdAt: '2026-11-19T07:15:00.000',
+  ),
+  ForumPost(
+    id: 'post_3',
     pasarId: 'pasar_2',
-    name: 'Siti Aminah',
-    stallName: 'Kue Tradisional Cinde',
-    stallLocation: 'Los A No. 8',
-    category: 'Kuliner',
-    ownerEmail: 'siti@pasar.id',
+    userId: 'warga_palembang',
+    authorName: 'Rina Amelia',
+    category: 'Rekomendasi Kuliner',
+    content:
+        'Coba kue tradisional dan jajanan lokal di area dalam pasar. Banyak pilihan untuk sarapan ringan.',
+    createdAt: '2026-11-20T09:00:00.000',
   ),
-  Pedagang(
-    id: 'pedagang_3',
+  ForumPost(
+    id: 'post_4',
     pasarId: 'pasar_3',
-    name: 'Rudi Hartono',
-    stallName: 'Sayur Segar Sekip',
-    stallLocation: 'Los Sayur No. 5',
-    category: 'Bahan Pangan',
-    ownerEmail: 'rudi@pasar.id',
+    userId: 'pengunjung_sekip',
+    authorName: 'Dimas Pratama',
+    category: 'Suasana & Jam Ramai',
+    content:
+        'Pasar paling ramai sekitar pukul 06.00 sampai 08.00, terutama di lorong sayur dan ikan.',
+    createdAt: '2026-11-21T06:45:00.000',
   ),
-  Pedagang(
-    id: 'pedagang_4',
+  ForumPost(
+    id: 'post_5',
     pasarId: 'pasar_4',
-    name: 'Sri Lestari',
-    stallName: 'Batik Lestari',
-    stallLocation: 'Lantai 2, Blok C',
-    category: 'Batik',
-    ownerEmail: 'sri@pasar.id',
+    userId: 'jelajah_jogja',
+    authorName: 'Nadia Putri',
+    category: 'Tips Berkunjung',
+    content:
+        'Pasar berada dekat Malioboro. Gunakan alas kaki nyaman karena lorong dan area belanja cukup luas.',
+    createdAt: '2026-11-22T10:20:00.000',
   ),
-  Pedagang(
-    id: 'pedagang_5',
+  ForumPost(
+    id: 'post_6',
+    pasarId: 'pasar_4',
+    userId: 'jelajah_jogja2',
+    authorName: 'Arif Nugroho',
+    category: 'Info Harga',
+    content:
+        'Harga batik sangat bervariasi menurut bahan dan proses pembuatan. Bandingkan beberapa kios sebelum memilih.',
+    createdAt: '2026-11-23T11:10:00.000',
+  ),
+  ForumPost(
+    id: 'post_7',
     pasarId: 'pasar_5',
-    name: 'Dewi Kusuma',
-    stallName: 'Batik Klewer Asli',
-    stallLocation: 'Blok D No. 21',
-    category: 'Batik',
-    ownerEmail: 'dewi@pasar.id',
+    userId: 'solo_wisata',
+    authorName: 'Maya Kusuma',
+    category: 'Rekomendasi Kuliner',
+    content:
+        'Sempatkan mencicipi serabi Solo di sekitar area pasar setelah berkeliling melihat koleksi batik.',
+    createdAt: '2026-11-24T12:05:00.000',
   ),
-  Pedagang(
-    id: 'pedagang_6',
+  ForumPost(
+    id: 'post_8',
+    pasarId: 'pasar_5',
+    userId: 'batik_solo',
+    authorName: 'Agus Setiawan',
+    category: 'Suasana & Jam Ramai',
+    content:
+        'Akhir pekan dan menjelang hari raya biasanya lebih padat. Datang pada hari kerja jika ingin suasana lebih lengang.',
+    createdAt: '2026-11-25T13:40:00.000',
+  ),
+  ForumPost(
+    id: 'post_9',
     pasarId: 'pasar_6',
-    name: 'Rahman',
-    stallName: 'Buah Jukung Lok Baintan',
-    stallLocation: 'Jukung Rahman',
-    category: 'Buah dan Hasil Kebun',
-    ownerEmail: 'rahman@pasar.id',
+    userId: 'banua_info',
+    authorName: 'Sari Rahmah',
+    category: 'Tips Berkunjung',
+    content:
+        'Datang saat matahari terbit dan siapkan uang tunai kecil. Aktivitas pasar terapung berlangsung pada pagi hari.',
+    createdAt: '2026-11-26T06:10:00.000',
   ),
-  Pedagang(
-    id: 'pedagang_7',
+  ForumPost(
+    id: 'post_10',
     pasarId: 'pasar_7',
-    name: 'Maya Fitri',
-    stallName: 'Kain Nusantara',
-    stallLocation: 'Lantai 3, Blok B',
-    category: 'Tekstil',
-    ownerEmail: 'maya@pasar.id',
+    userId: 'bandung_jalan',
+    authorName: 'Fajar Ramadhan',
+    category: 'Info Harga',
+    content:
+        'Harga kain berbeda menurut jenis bahan dan panjang potongan. Tanyakan satuan harga sebelum membeli.',
+    createdAt: '2026-11-27T14:25:00.000',
   ),
-  Pedagang(
-    id: 'pedagang_8',
+  ForumPost(
+    id: 'post_11',
     pasarId: 'pasar_8',
-    name: 'Made Wirata',
-    stallName: 'Seni Bali Wirata',
-    stallLocation: 'Los Seni No. 17',
-    category: 'Kerajinan',
-    ownerEmail: 'made@pasar.id',
+    userId: 'bali_berbagi',
+    authorName: 'Komang Ayu',
+    category: 'Rekomendasi Kuliner',
+    content:
+        'Setelah melihat kerajinan, cari jajanan tradisional Bali di sekitar pasar untuk melengkapi kunjungan.',
+    createdAt: '2026-11-28T15:00:00.000',
   ),
-];
-
-const initialProdukList = <Produk>[
-  Produk(
-    id: 'produk_1',
-    pedagangId: 'pedagang_1',
-    pasarId: 'pasar_1',
-    name: 'Pempek Lenjer & Kapal Selam',
-    category: 'Makanan',
-    priceRange: 'Rp3.000 - Rp15.000/pcs',
-    description: 'Pempek ikan khas Palembang yang disajikan dengan cuko bercita rasa asam, manis, dan pedas.',
-    imageUrl: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd',
-  ),
-  Produk(
-    id: 'produk_2',
-    pedagangId: 'pedagang_1',
-    pasarId: 'pasar_1',
-    name: 'Kerupuk Kemplang Tenggiri',
-    category: 'Camilan',
-    priceRange: 'Rp25.000 - Rp40.000/bks',
-    description: 'Kerupuk ikan tenggiri khas Palembang yang nikmat dipanggang atau digoreng.',
-    imageUrl: 'https://images.unsplash.com/photo-1621939514649-280e2aa8c3c0',
-  ),
-  Produk(
-    id: 'produk_3',
-    pedagangId: 'pedagang_2',
-    pasarId: 'pasar_2',
-    name: 'Kue Maksuba',
-    category: 'Kue Tradisional',
-    priceRange: 'Rp15.000 - Rp25.000/potong',
-    description:
-        'Kue lapis khas Palembang dengan tekstur lembut dan rasa legit.',
-    imageUrl: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587',
-  ),
-  Produk(
-    id: 'produk_4',
-    pedagangId: 'pedagang_2',
-    pasarId: 'pasar_2',
-    name: 'Bolu Kojo',
-    category: 'Kue Tradisional',
-    priceRange: 'Rp35.000 - Rp60.000/loyang',
-    description: 'Bolu pandan tradisional dengan aroma rempah yang harum.',
-    imageUrl: 'https://images.unsplash.com/photo-1602351447937-745cb720612f',
-  ),
-  Produk(
-    id: 'produk_5',
-    pedagangId: 'pedagang_3',
-    pasarId: 'pasar_3',
-    name: 'Paket Sayur Asem',
-    category: 'Sayuran',
-    priceRange: 'Rp10.000 - Rp18.000/paket',
-    description: 'Pilihan sayuran segar untuk memasak sayur asem rumahan.',
-    imageUrl: 'https://images.unsplash.com/photo-1540420773420-3366772f4999',
-  ),
-  Produk(
-    id: 'produk_6',
-    pedagangId: 'pedagang_3',
-    pasarId: 'pasar_3',
-    name: 'Ikan Patin Segar',
-    category: 'Ikan',
-    priceRange: 'Rp30.000 - Rp45.000/kg',
-    description: 'Ikan patin segar pilihan untuk pindang khas Palembang.',
-    imageUrl: 'https://images.unsplash.com/photo-1510130387422-82bed34b37e9',
-  ),
-  Produk(
-    id: 'produk_7',
-    pedagangId: 'pedagang_4',
-    pasarId: 'pasar_4',
-    name: 'Kain Batik Motif Parang',
-    category: 'Batik',
-    priceRange: 'Rp120.000 - Rp450.000/lembar',
-    description: 'Kain batik bermotif parang dengan pilihan bahan dan warna.',
-    imageUrl: 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26',
-  ),
-  Produk(
-    id: 'produk_8',
-    pedagangId: 'pedagang_4',
-    pasarId: 'pasar_4',
-    name: 'Jadah Tempe',
-    category: 'Kuliner',
-    priceRange: 'Rp10.000 - Rp20.000/porsi',
-    description: 'Jadah ketan dan tempe bacem, kudapan khas kawasan Kaliurang.',
-    imageUrl: 'https://images.unsplash.com/photo-1547592180-85f173990554',
-  ),
-  Produk(
-    id: 'produk_9',
-    pedagangId: 'pedagang_5',
-    pasarId: 'pasar_5',
-    name: 'Batik Tulis Solo',
-    category: 'Batik',
-    priceRange: 'Rp250.000 - Rp1.500.000/lembar',
-    description: 'Batik tulis dengan motif tradisional dari perajin Solo.',
-    imageUrl: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3',
-  ),
-  Produk(
-    id: 'produk_10',
-    pedagangId: 'pedagang_5',
-    pasarId: 'pasar_5',
-    name: 'Kain Lurik',
-    category: 'Tekstil',
-    priceRange: 'Rp45.000 - Rp150.000/lembar',
-    description: 'Kain lurik tradisional dengan motif garis khas Jawa.',
-    imageUrl: 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26',
-  ),
-  Produk(
-    id: 'produk_11',
-    pedagangId: 'pedagang_6',
-    pasarId: 'pasar_6',
-    name: 'Pisang Talas Banjar',
-    category: 'Buah',
-    priceRange: 'Rp15.000 - Rp30.000/sisir',
-    description: 'Pisang lokal Banjar yang dijual segar dari jukung pedagang.',
-    imageUrl: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e',
-  ),
-  Produk(
-    id: 'produk_12',
-    pedagangId: 'pedagang_7',
-    pasarId: 'pasar_7',
-    name: 'Kain Katun Motif Sunda',
-    category: 'Tekstil',
-    priceRange: 'Rp35.000 - Rp90.000/meter',
-    description: 'Kain katun bermotif cerah untuk pakaian dan kerajinan.',
-    imageUrl: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64',
-  ),
-  Produk(
-    id: 'produk_13',
-    pedagangId: 'pedagang_7',
-    pasarId: 'pasar_7',
-    name: 'Kebaya Bandung',
-    category: 'Pakaian',
-    priceRange: 'Rp150.000 - Rp500.000/potong',
-    description: 'Kebaya dengan beragam model dan pilihan bahan.',
-    imageUrl: 'https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc',
-  ),
-  Produk(
-    id: 'produk_14',
-    pedagangId: 'pedagang_8',
+  ForumPost(
+    id: 'post_12',
     pasarId: 'pasar_8',
-    name: 'Lukisan Pemandangan Bali',
-    category: 'Seni',
-    priceRange: 'Rp100.000 - Rp800.000/buah',
-    description: 'Lukisan pemandangan Bali karya seniman lokal.',
-    imageUrl: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5',
+    userId: 'jalan_bali',
+    authorName: 'Wayan Satria',
+    category: 'Suasana & Jam Ramai',
+    content:
+        'Menjelang siang kunjungan wisatawan mulai meningkat. Pagi hari lebih leluasa untuk berkeliling.',
+    createdAt: '2026-11-29T08:45:00.000',
   ),
 ];

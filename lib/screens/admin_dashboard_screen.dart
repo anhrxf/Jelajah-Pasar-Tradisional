@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../models/forum_post.dart';
 import '../models/pasar.dart';
-import '../models/pedagang.dart';
 import '../providers/auth_provider.dart';
 import '../providers/pasar_provider.dart';
 
@@ -22,20 +22,19 @@ class AdminDashboardScreen extends StatelessWidget {
     }
 
     return DefaultTabController(
-      length: 3,
+      length: 2,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Panel Admin Pasar'),
           bottom: const TabBar(
             tabs: [
-              Tab(icon: Icon(Icons.storefront), text: 'Pasar'),
-              Tab(icon: Icon(Icons.people_outline), text: 'Pedagang'),
-              Tab(icon: Icon(Icons.inventory_2_outlined), text: 'Produk'),
+              Tab(icon: Icon(Icons.storefront), text: 'Kelola Pasar'),
+              Tab(icon: Icon(Icons.forum_outlined), text: 'Moderasi Forum'),
             ],
           ),
         ),
         body: const TabBarView(
-          children: [_MarketsTab(), _MerchantsTab(), _ProductsTab()],
+          children: [_MarketsTab(), _ForumModerationTab()],
         ),
       ),
     );
@@ -47,8 +46,7 @@ class _MarketsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<PasarProvider>();
-    final markets = provider.pasarList;
+    final markets = context.watch<PasarProvider>().pasarList;
     return Scaffold(
       floatingActionButton: FloatingActionButton(
         tooltip: 'Tambah pasar',
@@ -116,16 +114,16 @@ Future<void> _showMarketDialog(BuildContext context, [Pasar? market]) async {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _adminField(name, 'Nama Pasar'),
-              _adminField(location, 'Lokasi'),
-              _adminField(city, 'Kota'),
-              _adminField(hours, 'Jam Operasional'),
-              _adminField(history, 'Sejarah', maxLines: 3),
-              _adminField(activities, 'Aktivitas Khas', maxLines: 2),
-              _adminField(specialties, 'Komoditas (pisahkan dengan koma)'),
-              _adminField(imageUrl, 'URL Gambar Utama'),
-              _adminField(gallery, 'URL Galeri (pisahkan dengan koma)'),
-              _adminField(mapsQuery, 'Pencarian Google Maps'),
+              _marketField(name, 'Nama Pasar'),
+              _marketField(location, 'Lokasi'),
+              _marketField(city, 'Kota'),
+              _marketField(hours, 'Jam Operasional'),
+              _marketField(history, 'Sejarah', maxLines: 3),
+              _marketField(activities, 'Aktivitas Khas', maxLines: 2),
+              _marketField(specialties, 'Komoditas (pisahkan dengan koma)'),
+              _marketField(imageUrl, 'URL Gambar Utama'),
+              _marketField(gallery, 'URL Galeri (pisahkan dengan koma)'),
+              _marketField(mapsQuery, 'Pencarian Google Maps'),
             ],
           ),
         ),
@@ -188,7 +186,9 @@ Future<void> _confirmDeleteMarket(BuildContext context, Pasar market) async {
     context: context,
     builder: (dialogContext) => AlertDialog(
       title: const Text('Hapus pasar?'),
-      content: Text('Data "${market.name}" akan dihapus.'),
+      content: Text(
+        'Data "${market.name}" dan seluruh postingan forumnya akan dihapus.',
+      ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(dialogContext, false),
@@ -206,143 +206,75 @@ Future<void> _confirmDeleteMarket(BuildContext context, Pasar market) async {
   }
 }
 
-class _MerchantsTab extends StatelessWidget {
-  const _MerchantsTab();
+class _ForumModerationTab extends StatelessWidget {
+  const _ForumModerationTab();
 
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<PasarProvider>();
-    return Scaffold(
-      floatingActionButton: FloatingActionButton(
-        tooltip: 'Tambah pedagang',
-        onPressed: () => _showMerchantDialog(context),
-        child: const Icon(Icons.person_add_alt_1),
-      ),
-      body: provider.pedagangList.isEmpty
-          ? const Center(child: Text('Belum ada data pedagang.'))
-          : ListView.builder(
-              padding: const EdgeInsets.all(12),
-              itemCount: provider.pedagangList.length,
-              itemBuilder: (context, index) {
-                final merchant = provider.pedagangList[index];
-                final market = provider.getPasarById(merchant.pasarId);
-                return Card(
-                  child: ListTile(
-                    leading: const CircleAvatar(child: Icon(Icons.person)),
-                    title: Text(merchant.stallName),
-                    subtitle: Text(
-                      '${merchant.name} • ${market?.name ?? 'Pasar tidak ditemukan'}\n'
-                      '${merchant.ownerEmail}',
+    final posts = provider.forumPostList.toList()
+      ..sort((first, second) => second.createdAt.compareTo(first.createdAt));
+    if (posts.isEmpty) {
+      return const Center(child: Text('Belum ada postingan untuk dimoderasi.'));
+    }
+    return ListView.builder(
+      padding: const EdgeInsets.all(12),
+      itemCount: posts.length,
+      itemBuilder: (context, index) {
+        final post = posts[index];
+        final market = provider.getPasarById(post.pasarId);
+        final createdAt = DateTime.tryParse(post.createdAt)?.toLocal();
+        return Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        post.authorName,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
                     ),
-                    isThreeLine: true,
-                    trailing: IconButton(
-                      tooltip: 'Hapus pedagang',
-                      onPressed: () =>
-                          _confirmDeleteMerchant(context, merchant),
+                    IconButton(
+                      tooltip: 'Hapus postingan',
+                      onPressed: () => _confirmDeleteForumPost(context, post),
                       icon: const Icon(Icons.delete_outline),
                     ),
-                  ),
-                );
-              },
-            ),
-    );
-  }
-}
-
-Future<void> _showMerchantDialog(BuildContext context) async {
-  final provider = context.read<PasarProvider>();
-  if (provider.pasarList.isEmpty) return;
-  final formKey = GlobalKey<FormState>();
-  final name = TextEditingController();
-  final stallName = TextEditingController();
-  final stallLocation = TextEditingController();
-  final category = TextEditingController();
-  final email = TextEditingController();
-  String selectedMarketId = provider.pasarList.first.id;
-  final saved = await showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => StatefulBuilder(
-      builder: (context, setDialogState) => AlertDialog(
-        title: const Text('Tambah Pedagang'),
-        content: SingleChildScrollView(
-          child: Form(
-            key: formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                DropdownButtonFormField<String>(
-                  initialValue: selectedMarketId,
-                  decoration: const InputDecoration(labelText: 'Pasar'),
-                  items: provider.pasarList
-                      .map(
-                        (market) => DropdownMenuItem(
-                          value: market.id,
-                          child: Text(market.name),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (value) {
-                    if (value != null) {
-                      setDialogState(() => selectedMarketId = value);
-                    }
-                  },
+                  ],
                 ),
-                _adminField(name, 'Nama Pedagang'),
-                _adminField(stallName, 'Nama Kios'),
-                _adminField(stallLocation, 'Lokasi Los'),
-                _adminField(category, 'Kategori'),
-                _adminField(email, 'Email Pemilik'),
+                Text(
+                  '${market?.name ?? 'Pasar tidak ditemukan'} • ${post.category}',
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+                const SizedBox(height: 8),
+                Text(post.content),
+                const SizedBox(height: 8),
+                Text(
+                  createdAt?.toString().substring(0, 16) ?? post.createdAt,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
               ],
             ),
           ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Batal'),
-          ),
-          FilledButton(
-            onPressed: () {
-              if (formKey.currentState!.validate()) {
-                Navigator.pop(dialogContext, true);
-              }
-            },
-            child: const Text('Tambah'),
-          ),
-        ],
-      ),
-    ),
-  );
-  if (saved == true && context.mounted) {
-    await provider.addPedagang(
-      Pedagang(
-        id: 'pedagang_${DateTime.now().microsecondsSinceEpoch}',
-        pasarId: selectedMarketId,
-        name: name.text.trim(),
-        stallName: stallName.text.trim(),
-        stallLocation: stallLocation.text.trim(),
-        category: category.text.trim(),
-        ownerEmail: email.text.trim(),
-      ),
+        );
+      },
     );
   }
-  name.dispose();
-  stallName.dispose();
-  stallLocation.dispose();
-  category.dispose();
-  email.dispose();
 }
 
-Future<void> _confirmDeleteMerchant(
+Future<void> _confirmDeleteForumPost(
   BuildContext context,
-  Pedagang merchant,
+  ForumPost post,
 ) async {
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      title: const Text('Hapus pedagang?'),
-      content: Text(
-        'Pedagang "${merchant.stallName}" dan produk miliknya akan dihapus.',
+      title: const Text('Hapus postingan?'),
+      content: const Text(
+        'Postingan ini akan dihapus dari forum dan tidak dapat dipulihkan.',
       ),
       actions: [
         TextButton(
@@ -357,75 +289,11 @@ Future<void> _confirmDeleteMerchant(
     ),
   );
   if (confirmed == true && context.mounted) {
-    await context.read<PasarProvider>().deletePedagang(merchant.id);
+    await context.read<PasarProvider>().deleteForumPost(post.id);
   }
 }
 
-class _ProductsTab extends StatelessWidget {
-  const _ProductsTab();
-
-  @override
-  Widget build(BuildContext context) {
-    final provider = context.watch<PasarProvider>();
-    final products = provider.produkList;
-    return products.isEmpty
-        ? const Center(child: Text('Belum ada produk untuk dimoderasi.'))
-        : ListView.builder(
-            padding: const EdgeInsets.all(12),
-            itemCount: products.length,
-            itemBuilder: (context, index) {
-              final product = products[index];
-              final merchant = provider.pedagangList
-                  .where((item) => item.id == product.pedagangId)
-                  .firstOrNull;
-              return Card(
-                child: ListTile(
-                  title: Text(product.name),
-                  subtitle: Text(
-                    '${merchant?.stallName ?? 'Pedagang tidak ditemukan'}\n'
-                    '${product.priceRange} • ${product.category}',
-                  ),
-                  isThreeLine: true,
-                  trailing: IconButton(
-                    tooltip: 'Hapus produk',
-                    onPressed: () async {
-                      final confirmed = await showDialog<bool>(
-                        context: context,
-                        builder: (dialogContext) => AlertDialog(
-                          title: const Text('Hapus produk?'),
-                          content: Text(
-                            'Produk "${product.name}" akan dihapus.',
-                          ),
-                          actions: [
-                            TextButton(
-                              onPressed: () =>
-                                  Navigator.pop(dialogContext, false),
-                              child: const Text('Batal'),
-                            ),
-                            FilledButton(
-                              onPressed: () =>
-                                  Navigator.pop(dialogContext, true),
-                              child: const Text('Hapus'),
-                            ),
-                          ],
-                        ),
-                      );
-                      if (confirmed == true && context.mounted) {
-                        await context.read<PasarProvider>().deleteProduk(
-                          product.id,
-                        );
-                      }
-                    },
-                    icon: const Icon(Icons.delete_outline),
-                  ),
-                ),
-              );
-            },
-          );
-  }
-}
-
-Widget _adminField(
+Widget _marketField(
   TextEditingController controller,
   String label, {
   int maxLines = 1,

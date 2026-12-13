@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/auth_provider.dart';
 import '../providers/favorite_provider.dart';
+import '../providers/pasar_provider.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -56,10 +57,10 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
     final favorites = context.watch<FavoriteProvider>();
+    final pasarProvider = context.watch<PasarProvider>();
     final roleLabel = switch (auth.role) {
       'admin' => 'Admin',
-      'pedagang' => 'Pedagang',
-      _ => 'Pengunjung',
+      _ => 'User',
     };
 
     ImageProvider<Object>? profileImage;
@@ -157,12 +158,10 @@ class ProfileScreen extends StatelessWidget {
             label: 'Pasar Favorit',
             value: '${favorites.favoritePasarIds.length} pasar',
           ),
-          if (auth.role == 'pedagang')
-            ListTile(
-              leading: const Icon(Icons.store_mall_directory_outlined),
-              title: const Text('Kelola Dagangan Saya'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.pushNamed(context, '/pedagang-dashboard'),
+          _ProfileItem(
+            icon: Icons.forum_outlined,
+            label: 'Postingan Forum',
+            value: '${pasarProvider.getPostsByUser(auth.userId).length} postingan',
             ),
           if (auth.role == 'admin')
             ListTile(
